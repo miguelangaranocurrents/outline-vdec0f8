@@ -80,10 +80,11 @@ function PinnedDocuments({
   }, [pins]);
 
   const sensors = useSensors(
+    // Drag starts only once the pointer has actually moved, so a press that is
+    // held still is treated as a click and still opens the document.
     useSensor(PointerSensor, {
       activationConstraint: {
-        delay: 100,
-        tolerance: 5,
+        distance: 8,
       },
     }),
     useSensor(KeyboardSensor, {
